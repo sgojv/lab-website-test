@@ -1,0 +1,126 @@
+[
+  {
+    "filename": "AD_Multimodal.pptx",
+    "url": "uploads/AD_Multimodal.pptx",
+    "slide_count": 13,
+    "slides": [
+      {
+        "page": 1,
+        "text": "A multi-view multimodal deep learning framework for Alzheimer's disease diagnosis\nKuan-Yu, Chen"
+      },
+      {
+        "page": 2,
+        "text": "AD research\n"
+      },
+      {
+        "page": 3,
+        "text": "The Overall Architecture\n"
+      },
+      {
+        "page": 4,
+        "text": "HCnet\n"
+      },
+      {
+        "page": 5,
+        "text": "GPM\n"
+      },
+      {
+        "page": 6,
+        "text": "MLCA\n"
+      },
+      {
+        "page": 7,
+        "text": "BCAM\n"
+      },
+      {
+        "page": 8,
+        "text": "RIPM\n"
+      },
+      {
+        "page": 9,
+        "text": "The Overall Architecture\n"
+      },
+      {
+        "page": 10,
+        "text": "Performance\n"
+      },
+      {
+        "page": 11,
+        "text": "Comparison\n"
+      },
+      {
+        "page": 12,
+        "text": "Comparison\n"
+      },
+      {
+        "page": 13,
+        "text": "Performance (Cross-dataset)\n"
+      }
+    ],
+    "content": "A multi-view multimodal deep learning framework for Alzheimer's disease diagnosis\nKuan-Yu, Chen\nAD research\n\nThe Overall Architecture\n\nHCnet\n\nGPM\n\nMLCA\n\nBCAM\n\nRIPM\n\nThe Overall Architecture\n\nPerformance\n\nComparison\n\nComparison\n\nPerformance (Cross-dataset)\n"
+  },
+  {
+    "filename": "STARD.pptx",
+    "url": "uploads/STARD.pptx",
+    "slide_count": 14,
+    "slides": [
+      {
+        "page": 1,
+        "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMICCAI  ·  RESEARCH PRESENTATION\n用 PET 影像\n預測阿茲海默症的進展\nSTARD  |  Stage-aware Adaptive Reaction–Diffusion\nTau PET  ·  Amyloid-β PET  ·  Neural ODE\n核心問題：已知過去的 PET，能否預測未來各腦區的蛋白負荷？\nHongyi Qin et al.  |  University of Liverpool 等"
+      },
+      {
+        "page": 2,
+        "text": "01 研究問題\n這篇論文要解決的問題\n不是判斷「有沒有 AD」，而是預測「未來會如何變化」。\nQin et al.  |  STARD  |  MICCAI paper\n02\n\n\n2022\n第一次 PET\n\n\n\n\n\n每個 ROI 的 SUVR\n\n\n2024\n第二次 PET\n\n\n\n\n\n每個 ROI 的 SUVR\n\n\n2026\n未來 PET\n?\n\n目標：預測 72 個腦區在未來時間點的 Tau 或 Amyloid-β 負荷（SUVR）"
+      },
+      {
+        "page": 3,
+        "text": "01 研究問題\n為什麼「過去 PET → 未來 PET」很困難？\n作者聚焦在三個一般模型容易忽略的現實問題。\nQin et al.  |  STARD  |  MICCAI paper\n04\n\n\n困難 01\n疾病起點不同\n第一次掃描的時間 = 0，不代表每個人的病程都是第 0 年。\n\n\n困難 02\n追蹤間隔不規則\n有人隔 1 年追蹤，有人隔 3 年；資料少、時間點也不一致。\n\n\n困難 03\n傳播機制不固定\n腦區之間的傳播與局部變化，可能因疾病階段而改變。\n\nSTARD 的答案：校正疾病時間 + 模擬反應擴散 + 動態調整機制權重"
+      },
+      {
+        "page": 4,
+        "text": "02 方法總覽\n整體流程：從每位病人對齊到共同疾病時間\n論文 Figure 1：不同患者的追蹤時間被映射到 latent disease time。\nQin et al.  |  STARD  |  MICCAI paper\n05\n\n\n①\n每人先校正疾病時間\n\n②\n共用 Tau / Aβ 變化曲線\n\n③\n預測未來 ROI 負荷"
+      },
+      {
+        "page": 5,
+        "text": "02 模型設計\n創新 ①  Time Alignment：把每個人的病程對齊\n不再假設「第一次 PET」就是相同疾病階段。\nQin et al.  |  STARD  |  MICCAI paper\n06\n\n真實時間  t\n\n0 年\n\n1 年\n\n2 年\n\n3 年\n\n4 年\n\n\n\n患者 A\n較早期 · 病程較慢\n\n患者 B\n較晚期 · 病程較快\n\nτᵢ  =  tᵢ⁰  +  αᵢ t\n階段偏移（shift）  +  速度（scale）"
+      },
+      {
+        "page": 6,
+        "text": "02 模型設計\n創新 ②  Reaction–Diffusion：模擬蛋白負荷怎麼變\n用腦區連結描述「跨腦區傳播」，用局部反應描述「腦區內變化」。\nQin et al.  |  STARD  |  MICCAI paper\n07\n\n\n\n\n\n\n\n\n\nROI = 72 個腦區節點\n\n\nDiffusion / 擴散\n腦區之間\n沿腦區連結的蛋白相關病理負荷變化\n\n\nReaction / 反應\n腦區內部\n局部累積、增長與調節效應\n\nAdaptive：有效傳播強度可隨疾病階段與目前蛋白負荷改變（dmod）"
+      },
+      {
+        "page": 7,
+        "text": "02 模型設計\n創新 ③  Stage-aware Gating：不同階段，不同權重\n讓模型判斷「傳播方程式」與「局部補充項」各有多重要。\nQin et al.  |  STARD  |  MICCAI paper\n08\n\n輸入：疾病時間 τ ＋ 全腦平均蛋白負荷\n\nGating Network\n\n\nβphys × 物理機制\nβlocal × 局部補充\n\n合成下一時刻的變化率\nβphys + βlocal = 1；權重由模型學習，非事先指定"
+      },
+      {
+        "page": 8,
+        "text": "03 資料與訓練\n實驗資料：ADNI 的長期追蹤 PET\n論文把 Tau PET 與 Amyloid-β PET 分別建模，並做跨蛋白的事後分析。\nQin et al.  |  STARD  |  MICCAI paper\n09\n\n\n\nTau PET\n\nAmyloid-β PET\n251\n受試者\n708 scans\n439\n受試者\n1,339 scans\n\n72\nROIs / 皮質與海馬迴、杏仁核\n\n50\n健康受試者的平均 structural connectome\n納入條件：至少 2 次 PET；排除追蹤期間始終為 biomarker-negative 的個案。"
+      },
+      {
+        "page": 9,
+        "text": "03 資料與訓練\n模型到底吃什麼資料？怎麼訓練？\n它主要處理腦區層級的 PET 數值，而非直接對整張 PET 影像做 voxel 預測。\nQin et al.  |  STARD  |  MICCAI paper\n10\n\n\n01\n輸入\n每次 PET 的 72 ROI SUVR + 追蹤時間\n\n\n02\n校正\n估計每人的疾病階段偏移與速度\n\n\n03\n演化\n連續時間的 Neural ODE 推算後續變化\n\n\n04\n輸出\n下一次各 ROI 的預測 SUVR\n\n\n訓練目標\n觀察值重建誤差 + 時間尺度/平滑正則化\n模型評估\nROI SSE "
+      },
+      {
+        "page": 10,
+        "text": "04 實驗結果\n主要結果：兩次 PET 當輸入時，STARD 預測誤差較低\n比較設定 n = 2；SSE 越小越好，Pearson R 越大越好。\nQin et al.  |  STARD  |  MICCAI paper\n11\n\n\nTau PET  ·  ROI SSE\nAmyloid-β PET  ·  ROI SSE\nIGND-MoE\n\n0.5256\nSTARD\n\n0.3422\nDRM\n\n1.1016\nSTARD\n\n1.0690\n相較最佳基準：SSE 約下降 35%\n相較最佳基準：SSE 約下降 3%\n跨腦區相關 R"
+      },
+      {
+        "page": 11,
+        "text": "04 實驗結果\nFigure 2：預測軌跡與實際觀察值有多接近？\n藍色是 Tau，橘色是 Aβ；線為模型預測，點為真實觀測。\nQin et al.  |  STARD  |  MICCAI paper\n12\n\n\n怎麼讀？\n\n看線是否接近觀測點\n\n比較上排基準模型與下排 STARD\n\n追蹤不規則仍能預測連續曲線\n來源：論文 Figure 2（第 7 頁）"
+      },
+      {
+        "page": 12,
+        "text": "04 實驗結果\nFigure 3：模型有學到「疾病階段」的差異嗎？\n以 A−T−、A+T−、A+T+ 三組受試者分析學到的模型參數。\nQin et al.  |  STARD  |  MICCAI paper\n13\n\n\nShift（左）\n陽性組多落在較晚的潛在疾病時間\n\nScale（中）\n個人進展速度差異大，組間分離較弱\n\ndmod（右）\n模型推估的有效擴散耦合隨階段降低"
+      },
+      {
+        "page": 13,
+        "text": "05 討論\n有做消融實驗嗎？還有哪些限制？\n這頁適合在研究分享時展示批判性閱讀。\nQin et al.  |  STARD  |  MICCAI paper\n15\n\n\n消融：移除一個設計後的 ROI SSE\n模型\nTau ↓\nAβ ↓\n\nSTARD 完整模型\n0.3422\n1.0690\n\n移除 dmod\n0.3865\n1.5465\n\n固定平均 gating\n0.3763\n1.1986\n\n移除 gating\n0.5660\n1.3835\n結論：dmod 與 gating 對誤差都有貢獻。\n限制 / Critical Reading\n\n即使都是阿茲海默症患者，他們的疾病進展模式也可能差很多。\n\n結構連結來自健康者群體平均，非個人化\n\nTau 與 Aβ 主要是分別建模，未直接刻畫雙蛋白相互作用"
+      },
+      {
+        "page": 14,
+        "text": "06 結論\n總結：STARD 的三個 Takeaways\n研究目標是「可預測」而且「可從機制角度解讀」。\nQin et al.  |  STARD  |  MICCAI paper\n16\n\n\n01\nTime Alignment\n不同人的第一次 PET，不一定是相同病程階段。\n\n\n02\nReaction–Diffusion\n保留腦區反應擴散先驗，讓神經網路補足難描述的變化。\n\n\n03\nGating\n不同疾病階段，可採用不同的傳播與局部機制權重。\n\n對醫學影像研究的啟發：不是只求準確，也要思考模型是否反映合理的生理結構與時間過程。"
+      }
+    ],
+    "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMICCAI  ·  RESEARCH PRESENTATION\n用 PET 影像\n預測阿茲海默症的進展\nSTARD  |  Stage-aware Adaptive Reaction–Diffusion\nTau PET  ·  Amyloid-β PET  ·  Neural ODE\n核心問題：已知過去的 PET，能否預測未來各腦區的蛋白負荷？\nHongyi Qin et al.  |  University of Liverpool 等\n01 研究問題\n這篇論文要解決的問題\n不是判斷「有沒有 AD」，而是預測「未來會如何變化」。\nQin et al.  |  STARD  |  MICCAI paper\n02\n\n\n2022\n第一次 PET\n\n\n\n\n\n每個 ROI 的 SUVR\n\n\n2024\n第二次 PET\n\n\n\n\n\n每個 ROI 的 SUVR\n\n\n2026\n未來 PET\n?\n\n目標：預測 72 個腦區在未來時間點的 Tau 或 Amyloid-β 負荷（SUVR）\n01 研究問題\n為什麼「過去 PET → 未來 PET」很困難？\n作者聚焦在三個一般模型容易忽略的現實問題。\nQin et al.  |  STARD  |  MICCAI paper\n04\n\n\n困難 01\n疾病起點不同\n第一次掃描的時間 = 0，不代表每個人的病程都是第 0 年。\n\n\n困難 02\n追蹤間隔不規則\n有人隔 1 年追蹤，有人隔 3 年；資料少、時間點也不一致。\n\n\n困難 03\n傳播機制不固定\n腦區之間的傳播與局部變化，可能因疾病階段而改變。\n\nSTARD 的答案：校正疾病時間 + 模擬反應擴散 + 動態調整機制權重\n02 方法總覽\n整體流程：從每位病人對齊到共同疾病時間\n論文 Figure 1：不同患者的追蹤時間被映射到 latent disease time。\nQin et al.  |  STARD  |  MICCAI paper\n05\n\n\n①\n每人先校正疾病時間\n\n②\n共用 Tau / Aβ 變化曲線\n\n③\n預測未來 ROI 負荷\n02 模型設計\n創新 ①  Time Alignment：把每個人的病程對齊\n不再假設「第一次 PET」就是相同疾病階段。\nQin et al.  |  STARD  |  MICCAI paper\n06\n\n真實時間  t\n\n0 年\n\n1 年\n\n2 年\n\n3 年\n\n4 年\n\n\n\n患者 A\n較早期 · 病程較慢\n\n患者 B\n較晚期 · 病程較快\n\nτᵢ  =  tᵢ⁰  +  αᵢ t\n階段偏移（shift）  +  速度（scale）\n02 模型設計\n創新 ②  Reaction–Diffusion：模擬蛋白負荷怎麼變\n用腦區連結描述「跨腦區傳播」，用局部反應描述「腦區內變化」。\nQin et al.  |  STARD  |  MICCAI paper\n07\n\n\n\n\n\n\n\n\n\nROI = 72 個腦區節點\n\n\nDiffusion / 擴散\n腦區之間\n沿腦區連結的蛋白相關病理負荷變化\n\n\nReaction / 反應\n腦區內部\n局部累積、增長與調節效應\n\nAdaptive：有效傳播強度可隨疾病階段與目前蛋白負荷改變（dmod）\n02 模型設計\n創新 ③  Stage-aware Gating：不同階段，不同權重\n讓模型判斷「傳播方程式」與「局部補充項」各有多重要。\nQin et al.  |  STARD  |  MICCAI paper\n08\n\n輸入：疾病時間 τ ＋ 全腦平均蛋白負荷\n\nGating Network\n\n\nβphys × 物理機制\nβlocal × 局部補充\n\n合成下一時刻的變化率\nβphys + βlocal = 1；權重由模型學習，非事先指定\n03 資料與訓練\n實驗資料：ADNI 的長期追蹤 PET\n論文把 Tau PET 與 Amyloid-β PET 分別建模，並做跨蛋白的事後分析。\nQin et al.  |  STARD  |  MICCAI paper\n09\n\n\n\nTau PET\n\nAmyloid-β PET\n251\n受試者\n708 scans\n439\n受試者\n1,339 scans\n\n72\nROIs / 皮質與海馬迴、杏仁核\n\n50\n健康受試者的平均 structural connectome\n納入條件：至少 2 次 PET；排除追蹤期間始終為 biomarker-negative 的個案。\n03 資料與訓練\n模型到底吃什麼資料？怎麼訓練？\n它主要處理腦區層級的 PET 數值，而非直接對整張 PET 影像做 voxel 預測。\nQin et al.  |  STARD  |  MICCAI paper\n10\n\n\n01\n輸入\n每次 PET 的 72 ROI SUVR + 追蹤時間\n\n\n02\n校正\n估計每人的疾病階段偏移與速度\n\n\n03\n演化\n連續時間的 Neural ODE 推算後續變化\n\n\n04\n輸出\n下一次各 ROI 的預測 SUVR\n\n\n訓練目標\n觀察值重建誤差 + 時間尺度/平滑正則化\n模型評估\nROI SSE \n04 實驗結果\n主要結果：兩次 PET 當輸入時，STARD 預測誤差較低\n比較設定 n = 2；SSE 越小越好，Pearson R 越大越好。\nQin et al.  |  STARD  |  MICCAI paper\n11\n\n\nTau PET  ·  ROI SSE\nAmyloid-β PET  ·  ROI SSE\nIGND-MoE\n\n0.5256\nSTARD\n\n0.3422\nDRM\n\n1.1016\nSTARD\n\n1.0690\n相較最佳基準：SSE 約下降 35%\n相較最佳基準：SSE 約下降 3%\n跨腦區相關 R\n04 實驗結果\nFigure 2：預測軌跡與實際觀察值有多接近？\n藍色是 Tau，橘色是 Aβ；線為模型預測，點為真實觀測。\nQin et al.  |  STARD  |  MICCAI paper\n12\n\n\n怎麼讀？\n\n看線是否接近觀測點\n\n比較上排基準模型與下排 STARD\n\n追蹤不規則仍能預測連續曲線\n來源：論文 Figure 2（第 7 頁）\n04 實驗結果\nFigure 3：模型有學到「疾病階段」的差異嗎？\n以 A−T−、A+T−、A+T+ 三組受試者分析學到的模型參數。\nQin et al.  |  STARD  |  MICCAI paper\n13\n\n\nShift（左）\n陽性組多落在較晚的潛在疾病時間\n\nScale（中）\n個人進展速度差異大，組間分離較弱\n\ndmod（右）\n模型推估的有效擴散耦合隨階段降低\n05 討論\n有做消融實驗嗎？還有哪些限制？\n這頁適合在研究分享時展示批判性閱讀。\nQin et al.  |  STARD  |  MICCAI paper\n15\n\n\n消融：移除一個設計後的 ROI SSE\n模型\nTau ↓\nAβ ↓\n\nSTARD 完整模型\n0.3422\n1.0690\n\n移除 dmod\n0.3865\n1.5465\n\n固定平均 gating\n0.3763\n1.1986\n\n移除 gating\n0.5660\n1.3835\n結論：dmod 與 gating 對誤差都有貢獻。\n限制 / Critical Reading\n\n即使都是阿茲海默症患者，他們的疾病進展模式也可能差很多。\n\n結構連結來自健康者群體平均，非個人化\n\nTau 與 Aβ 主要是分別建模，未直接刻畫雙蛋白相互作用\n06 結論\n總結：STARD 的三個 Takeaways\n研究目標是「可預測」而且「可從機制角度解讀」。\nQin et al.  |  STARD  |  MICCAI paper\n16\n\n\n01\nTime Alignment\n不同人的第一次 PET，不一定是相同病程階段。\n\n\n02\nReaction–Diffusion\n保留腦區反應擴散先驗，讓神經網路補足難描述的變化。\n\n\n03\nGating\n不同疾病階段，可採用不同的傳播與局部機制權重。\n\n對醫學影像研究的啟發：不是只求準確，也要思考模型是否反映合理的生理結構與時間過程。"
+  }
+]

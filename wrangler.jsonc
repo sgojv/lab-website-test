@@ -1,10 +1,10 @@
 
 {
     "name": "lab-website-test",
-    "compatibility_date": "2026-12-17",
-    "workers_dev": true,
-    "preview_urls": false,
+    "compatibility_date": "2026-12-19",
     "assets": {
-        "directory": "."
-    }
+        "directory": "./public"
+    },
+    "workers_dev": true,
+    "preview_urls": false
 }

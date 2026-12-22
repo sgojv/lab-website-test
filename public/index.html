@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Knowledge Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Lab Knowledge Hub</div>
+        <nav>
+            <a href="#">首頁</a>
+            <a href="#resources">知識資料庫</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <p class="eyebrow">RESEARCH · LEARN · SHARE</p>
+            <h1>實驗室技術知識庫</h1>
+            <p>讓每一次技術分享，都成為可以傳承的研究資源。</p>
+            <input type="search" id="searchInput"
+                placeholder="搜尋技術、論文、簡報內容..."
+                aria-label="搜尋研究資源">
+        </section>
+        <section class="resources" id="resources">
+            <div class="section-header">
+                <h2>探索研究資源</h2>
+                <button id="uploadBtn">＋ 分享資源</button>
+            </div>
+            <div class="filters" id="filters">
+                <button class="active" data-category="全部">全部</button>
+                <button data-category="技術報告">技術報告</button>
+                <button data-category="技術文章">技術文章</button>
+                <button data-category="學術論文">學術論文</button>
+                <button data-category="開源專案">開源專案</button>
+                <button data-category="學習資源">學習資源</button>
+            </div>
+            <p id="resultCount"></p>
+            <div class="resource-grid" id="resourceGrid"></div>
+        </section>
+    </main>
+
+    <!-- 新增資源視窗 -->
+    <dialog id="uploadModal" class="upload-modal">
+        <div class="modal-header">
+            <div>
+                <h2>分享研究資源</h2>
+                <p>讓有價值的研究知識持續累積。</p>
+            </div>
+            <button type="button" id="closeModal"
+                class="close-btn" aria-label="關閉">×</button>
+        </div>
+        <form id="uploadForm">
+            <div class="form-group">
+                <label for="resourceTitle">資源標題 *</label>
+                <input type="text" id="resourceTitle"
+                    placeholder="輸入資源名稱" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="resourceCategory">資源分類 *</label>
+                    <select id="resourceCategory" required>
+                        <option value="技術報告">技術報告</option>
+                        <option value="技術文章">技術文章</option>
+                        <option value="學術論文">學術論文</option>
+                        <option value="開源專案">開源專案</option>
+                        <option value="學習資源">學習資源</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="resourceAuthor">分享者姓名 *</label>
+                    <input type="text" id="resourceAuthor"
+                        placeholder="輸入姓名" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="resourceDate">報告／分享日期 *</label>
+                <input type="date" id="resourceDate" required>
+            </div>
+            <div class="form-group">
+                <label for="resourceDescription">資源簡介</label>
+                <textarea id="resourceDescription" rows="4"
+                    placeholder="這份資料在講什麼？為什麼值得閱讀？"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="resourceTags">技術標籤</label>
+                <input type="text" id="resourceTags"
+                    placeholder="例如：PET, MRI, Deep Learning">
+                <small>不同標籤請使用逗號分隔。</small>
+            </div>
+            <div class="form-group">
+                <label for="resourceURL">原始資源連結</label>
+                <input type="url" id="resourceURL"
+                    placeholder="https://...">
+                <small>可填入 Google Drive、論文、GitHub 或技術文章連結。</small>
+            </div>
+            <div class="form-group">
+                <label for="resourceFile">選擇檔案</label>
+                <div class="file-upload">
+                    <input type="file" id="resourceFile"
+                        accept=".pptx,.pdf">
+                    <p>支援 PPTX、PDF 格式</p>
+                    <small>展示版檔案僅儲存在目前的瀏覽器。</small>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="resourceContent">補充內容／搜尋文字</label>
+                <textarea id="resourceContent" rows="3"
+                    placeholder="可填入技術重點或其他希望被搜尋到的文字。"></textarea>
+            </div>
+            <div class="demo-notice">
+                目前為 V1.0 展示版。新增資料僅儲存在此瀏覽器，
+                尚未同步至雲端資料庫。
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="publicConsent" required>
+                    我確認此資源可以公開分享，不包含機密研究或病患個人資料。
+                </label>
+            </div>
+            <p id="uploadStatus" role="status"></p>
+            <div class="modal-footer">
+                <button type="button" id="cancelUpload"
+                    class="cancel-btn">取消</button>
+                <button type="submit" id="submitResource"
+                    class="submit-btn">新增資源</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer>
+        Lab Knowledge Hub | 2026
+    </footer>
+</body>
+</html>
